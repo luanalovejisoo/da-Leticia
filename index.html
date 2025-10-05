@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ana Castela - Agronejo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fff;
+            --text-color: #222;
+            --accent: #7b3f00;
+            --card-bg: #f9f6f2;
+            --font-scale: 1;
+        }
+        html {
+            font-size: calc(16px * var(--font-scale));
+            transition: font-size 0.3s;
+        }
+        body {
+            margin: 0;
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            transition: background 0.3s, color 0.3s;
+        }
+        header {
+            background: linear-gradient(90deg, #f7c873 0%, #7b3f00 100%);
+            color: #fff;
+            padding: 2rem 1rem 1rem 1rem;
+            text-align: center;
+            position: relative;
+        }
+        .acessibilidade-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #fff;
+            color: #7b3f00;
+            border: none;
+            border-radius: 50px;
+            padding: 0.7rem 1.2rem;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .acessibilidade-menu {
+            display: none;
+            position: absolute;
+            top: 3.5rem;
+            right: 1rem;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            padding: 1rem;
+            z-index: 10;
+            min-width: 180px;
+        }
+        .acessibilidade-menu button {
+            display: block;
+            width: 100%;
+            margin: 0.3rem 0;
+            padding: 0.5rem;
+            background: #f7c873;
+            color: #7b3f00;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .acessibilidade-menu button:hover {
+            background: #ffe1a8;
+        }
+        main {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 18px;
+            box-shadow: 0 4px 24px rgba(123,63,0,0.08);
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+        h2 {
+            font-size: 1.5rem;
+        }
+        p {
+            font-size: 1.25rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+        .galeria {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .galeria img {
+            width: 220px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(123,63,0,0.10);
+            border: 3px solid #f7c873;
+            background: #fff;
+            transition: transform 0.2s;
+        }
+        .galeria img:hover {
+            transform: scale(1.04) rotate(-2deg);
+            border-color: #7b3f00;
+        }
+        @media (max-width: 600px) {
+            .galeria {
+                flex-direction: column;
+                align-items: center;
+            }
+            .galeria img {
+                width: 90vw;
+                height: 200px;
+            }
+            main {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <button class="acessibilidade-btn" aria-label="Acessibilidade" onclick="toggleMenu()">
+            <span aria-hidden="true">♿</span> Acessibilidade
+        </button>
+        <div class="acessibilidade-menu" id="acessibilidadeMenu" aria-label="Opções de acessibilidade">
+            <button onclick="alterarFonte(1.1)">Aumentar letras</button>
+            <button onclick="alterarFonte(0.9)">Diminuir letras</button>
+            <button onclick="toggleContraste()">Escurecer/Clarear tela</button>
+            <button onclick="resetarAcessibilidade()">Redefinir</button>
+        </div>
+        <h1>Ana Castela</h1>
+        <h2 style="font-weight:400; margin-top:0.2rem;">A Boiadeira do Sertanejo</h2>
+    </header>
+    <main>
+        <p>
+            Ana Castela, nascida em 2003 no Mato Grosso do Sul, é uma das maiores revelações do sertanejo atual. Ficou conhecida em 2021 com a música “Boiadeira”, que virou sua marca registrada. Desde então, conquistou o público com sucessos como “Pipoco” e “Nosso Quadro”, tornando-se um dos principais nomes do “agronejo”. Com sua autenticidade e valorização das raízes do interior, ela se consolidou como uma das artistas mais ouvidas do Brasil.
+        </p>
+        <div class="galeria">
+            <img src="1.png" alt="Ana Castela sorrindo, usando chapéu de boiadeira">
+            <img src="2.png" alt="Ana Castela em show, segurando microfone">
+            <img src="3.jpg" alt="Ana Castela com fãs, clima de interior">
+        </div>
+    </main>
+    <script>
+        // Acessibilidade
+        let fonteAtual = 1;
+        let contrasteAtivo = false;
+
+        function toggleMenu() {
+            const menu = document.getElementById('acessibilidadeMenu');
+            menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function alterarFonte(fator) {
+            fonteAtual *= fator;
+            if (fonteAtual < 0.8) fonteAtual = 0.8;
+            if (fonteAtual > 2) fonteAtual = 2;
+            document.documentElement.style.setProperty('--font-scale', fonteAtual);
+        }
+
+        function toggleContraste() {
+            contrasteAtivo = !contrasteAtivo;
+            if (contrasteAtivo) {
+                document.documentElement.style.setProperty('--bg-color', '#181818');
+                document.documentElement.style.setProperty('--text-color', '#f7c873');
+                document.documentElement.style.setProperty('--card-bg', '#232323');
+            } else {
+                document.documentElement.style.setProperty('--bg-color', '#fff');
+                document.documentElement.style.setProperty('--text-color', '#222');
+                document.documentElement.style.setProperty('--card-bg', '#f9f6f2');
+            }
+        }
+
+        function resetarAcessibilidade() {
+            fonteAtual = 1;
+            contrasteAtivo = false;
+            document.documentElement.style.setProperty('--font-scale', 1);
+            document.documentElement.style.setProperty('--bg-color', '#fff');
+            document.documentElement.style.setProperty('--text-color', '#222');
+            document.documentElement.style.setProperty('--card-bg', '#f9f6f2');
+        }
+
+        // Fecha menu ao clicar fora
+        document.addEventListener('click', function(e) {
+            const menu = document.getElementById('acessibilidadeMenu');
+            const btn = document.querySelector('.acessibilidade-btn');
+            if (!menu.contains(e.target) && !btn.contains(e.target)) {
+                menu.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
